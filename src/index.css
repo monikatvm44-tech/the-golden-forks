@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #0B0B0B;
+  --color-bg-secondary: #141414;
+  --color-bg-card: #171717;
+  --color-gold: #D4A853;
+  --color-gold-light: #F5BD63;
+  --color-gold-soft: #E6C174;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #B8B8B8;
+  --color-border-muted: #38332B;
+  --color-veg: #238636;
+  --color-nonveg: #E53935;
+
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-script: "Great Vibes", "Alex Brush", cursive;
+}
+
+@layer base {
+  html {
+    background-color: #0B0B0B;
+    color: #FFFFFF;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #0B0B0B;
+    color: #FFFFFF;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Playfair Display", Georgia, serif;
+  }
+}
+
+/* Custom luxury scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0B0B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #38332B;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D4A853;
+}
+
+/* Subtle gold gradient text utility */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #F5BD63 0%, #D4A853 55%, #C9963D 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Custom date/time picker icon tint for dark mode */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(76%) sepia(38%) saturate(585%) hue-rotate(357deg) brightness(95%) contrast(88%);
+  cursor: pointer;
+}
+
+/* Subtle gold hairline divider */
+.gold-hairline {
+  background: linear-gradient(
+    90deg,
+    rgba(212, 168, 83, 0) 0%,
+    rgba(212, 168, 83, 0.45) 50%,
+    rgba(212, 168, 83, 0) 100%
+  );
+}
+
+/* Ambient gold glow */
+.ambient-gold-glow {
+  background: radial-gradient(
+    circle,
+    rgba(212, 168, 83, 0.14) 0%,
+    rgba(212, 168, 83, 0.04) 40%,
+    rgba(11, 11, 11, 0) 70%
+  );
+}
