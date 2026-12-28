@@ -3,13 +3,10 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
-export default defineConfig(({ command }) => ({
-  base:
-    command === 'serve'
-      ? '/'
-      : process.env.GITHUB_PAGES === 'true'
-        ? '/the-golden-forks/'
-        : '/',
+export default defineConfig(({ mode }) => ({
+  base: mode === 'github-pages'
+    ? '/the-golden-forks/'
+    : '/',
 
   plugins: [react(), tailwindcss()],
 
